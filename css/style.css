@@ -10,7 +10,8 @@
 
 
     /* PALETA DE COLORES */
- :root {
+ 
+:root {
     --color-background: #F3EBDD;
     --color-surface: #FAF6EF;
     --color-text: #302D29;
@@ -23,8 +24,16 @@
     --color-olive: #78816C;
     --color-blue: #647D91;
 
+    /* Alias para las reglas de color anteriores */
+    --color-fondo: var(--color-background);
+    --color-superficie: var(--color-surface);
+    --color-texto: var(--color-text);
+    --color-terracota: var(--color-terracotta);
+    --color-arena: var(--color-sand);
+
     --font-heading: "Playfair Display", Georgia, serif;
     --font-body: "DM Sans", Arial, sans-serif;
+
     --container-width: 1180px;
     --spacing-section: 110px;
     --transition: 250ms ease;
@@ -1824,47 +1833,54 @@ top: 25px;
     letter-spacing: 3px;
     color: #887b6d;
 }
-
 @media (max-width: 768px) {
-    .hero-content {
-    grid-template-columns: 1fr;
-    gap: 35px;
-}
 
-.hero-text {
-    text-align: center;
-}
-
-.hero-image {
-    height: 350px;
-}
-
-.hero-brand h1 {
-    letter-spacing: -2px;
-}
     .hero-museum {
-        min-height: 650px;
-        padding: 75px 20px;
+        min-height: 580px;
+        padding: 65px 20px;
     }
 
-    .hero-logo {
-    width: 260px;
-    height: 260px;
-}
+    .hero-content {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
 
-    .hero-brand h1 {
-        letter-spacing: -2px;
+    .hero-text {
+        width: 100%;
+        max-width: 100%;
+        text-align: center;
     }
 
     .hero-eyebrow {
         font-size: 9px;
-        letter-spacing: 2px;
+        letter-spacing: 1.5px;
+        line-height: 1.9;
+        white-space: normal;
+        margin-bottom: 25px;
+    }
+
+    .hero-brand h1 {
+        font-size: clamp(48px, 10vw, 68px);
+        letter-spacing: -2px;
+        line-height: 1.05;
+        white-space: normal;
+        margin-bottom: 22px;
     }
 
     .hero-tagline {
-        max-width: 330px;
-        line-height: 1.5;
+        max-width: 320px;
+        margin: 0 auto 28px;
+        font-size: 22px;
+        line-height: 1.4;
     }
+
+    .hero-edition {
+        font-size: 9px;
+        letter-spacing: 2px;
+        line-height: 1.8;
+    }
+
 }
 /* INTRODUCCIÓN DE REFLEXIONES */
 
@@ -2056,4 +2072,359 @@ top: 25px;
     height: auto;
     display: block;
     object-fit: contain;
+}
+
+/* =========================================
+   AJUSTES FINALES PARA TELÉFONOS
+   INICIO · MENTES INQUIETAS
+========================================= */
+
+@media (max-width: 768px) {
+
+    /* PORTADA PRINCIPAL */
+
+    .hero-museum {
+        min-height: auto;
+        padding: 65px 0 75px;
+        background-position: center 45%;
+    }
+
+    .hero-museum::before {
+        background: rgba(238, 232, 220, 0.72);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    .hero-brand {
+        width: 100%;
+    }
+
+    .hero-museum .hero-content {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 0;
+    }
+
+    .hero-text {
+        width: 100%;
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .hero-eyebrow {
+        max-width: 340px;
+        margin: 0 auto 25px;
+        font-size: 9px;
+        line-height: 1.9;
+        letter-spacing: 1.3px;
+        white-space: normal;
+    }
+
+    .hero-brand h1 {
+        font-family: var(--font-heading);
+        font-size: clamp(2.8rem, 10.5vw, 4.2rem);
+        line-height: 1.08;
+        letter-spacing: -2px;
+        white-space: normal;
+        margin-bottom: 20px;
+    }
+
+    .hero-tagline {
+        max-width: 310px;
+        margin: 0 auto 25px;
+        font-size: 1.2rem;
+        line-height: 1.5;
+    }
+
+    .hero-edition {
+        font-size: 9px;
+        letter-spacing: 1.8px;
+        line-height: 1.8;
+    }
+
+
+    /* PRESENTACIÓN DE REFLEXIONES */
+
+    .reflections {
+        padding-block: 65px;
+    }
+
+    .reflections-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        margin-top: 0;
+    }
+
+    .reflections-content {
+        max-width: 100%;
+    }
+
+    .reflections-content h2 {
+        font-size: clamp(2.2rem, 9vw, 3.2rem);
+        line-height: 1.15;
+    }
+
+    .reflections-content .section-description {
+        margin-top: 18px;
+        margin-bottom: 22px;
+        font-size: 0.95rem;
+    }
+
+    .reflections-intro-image {
+        height: 290px;
+        padding: 8px;
+    }
+
+
+    /* PRESENTACIÓN DE INQUIETA */
+
+    .inquieta-promo {
+        padding: 65px 0;
+    }
+
+    .inquieta-promo-content {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .inquieta-promo-image {
+        padding: 8px;
+    }
+
+    .inquieta-promo-image img {
+        height: 280px;
+        object-position: center 30%;
+    }
+
+    .inquieta-promo-text {
+        max-width: 100%;
+    }
+
+    .inquieta-promo-text h2 {
+        font-size: clamp(2.1rem, 8.5vw, 3rem);
+        line-height: 1.18;
+    }
+
+    .inquieta-promo-text > p:not(.eyebrow) {
+        font-size: 0.95rem;
+        line-height: 1.8;
+    }
+
+
+    /* PRESENTACIÓN DE INQUIETUM */
+
+    .inquietum-promo {
+        padding: 65px 0;
+    }
+
+    .inquietum-promo-content {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .inquietum-promo-image {
+        height: 280px;
+        padding: 8px;
+    }
+
+    .inquietum-promo-text h2 {
+        font-size: clamp(2.1rem, 8.5vw, 3rem);
+        line-height: 1.18;
+    }
+
+    .inquietum-promo-text > p:not(.eyebrow) {
+        font-size: 0.95rem;
+        line-height: 1.8;
+    }
+
+
+    /* QUIÉNES SOMOS */
+
+    .about {
+        padding-block: 65px;
+    }
+
+    .about-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding-block: 0;
+    }
+
+    .about-content {
+        max-width: 100%;
+    }
+
+    .about-content h2 {
+        font-size: clamp(2.1rem, 8.5vw, 3rem);
+        line-height: 1.18;
+    }
+
+    .about-content p:not(.eyebrow) {
+        font-size: 1rem;
+        line-height: 1.75;
+    }
+
+    .about-image {
+        height: 290px;
+        padding: 8px;
+    }
+
+    .about-image img {
+        object-fit: cover;
+        object-position: center;
+    }
+
+
+    /* BOTONES MÁS CÓMODOS */
+
+    .button {
+        min-height: 48px;
+        padding: 14px 19px;
+        gap: 12px;
+    }
+
+}
+
+
+/* TELÉFONOS ESTRECHOS */
+
+@media (max-width: 380px) {
+
+    .hero-museum {
+        padding-inline: 0;
+    }
+
+    .hero-brand h1 {
+        font-size: 2.65rem;
+        letter-spacing: -1.5px;
+    }
+
+    .hero-eyebrow {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+
+    .reflections-intro-image,
+    .inquieta-promo-image img,
+    .inquietum-promo-image,
+    .about-image {
+        height: 250px;
+    }
+
+}
+
+/* =========================================
+   PORTADA PRINCIPAL · AJUSTE PARA MÓVILES
+========================================= */
+
+@media (max-width: 768px) {
+
+    .hero-museum {
+        min-height: auto;
+        padding: 65px 0 75px;
+        background-size: cover;
+        background-position: center center;
+    }
+
+    .hero-museum .hero-brand {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .hero-museum .hero-content {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        padding: 0;
+    }
+
+    .hero-museum .hero-text {
+        width: 100%;
+        max-width: 100%;
+        padding: 0 5px;
+        text-align: center;
+    }
+
+    .hero-museum .hero-eyebrow {
+        max-width: 100%;
+        font-size: 9px;
+        line-height: 1.7;
+        letter-spacing: 1.2px;
+        white-space: normal;
+        margin: 0 auto 22px;
+    }
+
+    .hero-museum .hero-brand h1 {
+        width: 100%;
+        max-width: 100%;
+        font-size: clamp(2.4rem, 9.5vw, 4rem);
+        line-height: 1.08;
+        letter-spacing: -1.5px;
+        white-space: normal;
+        overflow-wrap: break-word;
+        margin: 0 auto 20px;
+    }
+
+    .hero-museum .hero-tagline {
+        max-width: 310px;
+        margin: 0 auto 24px;
+        font-size: clamp(1.1rem, 5vw, 1.4rem);
+        line-height: 1.45;
+    }
+
+    .hero-museum .hero-edition {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+        line-height: 1.7;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .hero-museum {
+        padding: 55px 0 65px;
+    }
+
+    .hero-museum .hero-brand h1 {
+        font-size: 2.35rem;
+        letter-spacing: -1.2px;
+    }
+
+    .hero-museum .hero-eyebrow {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+}
+
+/* LOGO Y NOMBRE DE LA CABECERA */
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.brand-logo {
+    flex-shrink: 0;
+}
+
+.brand-name {
+    white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+    .brand {
+        gap: 7px;
+    }
+
+    .brand-logo {
+        width: 34px;
+        height: 34px;
+    }
+
+    .brand-name {
+        font-size: 1.15rem;
+    }
 }

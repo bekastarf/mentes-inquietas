@@ -115,29 +115,45 @@
 
 /* MÓVILES */
 
+
 @media (max-width: 768px) {
 
     .about-hero {
-        padding: 90px 0;
+        padding: 65px 0;
+    }
+
+    .about-hero-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
     }
 
     .about-hero h1 {
-        letter-spacing: -1.5px;
+        font-size: clamp(2.7rem, 10vw, 4rem);
+        letter-spacing: -1px;
+    }
+
+    .about-hero-image {
+        height: auto;
+        padding: 8px;
+        overflow: visible;
+    }
+
+    .about-hero-image img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
     }
 
     .about-story,
     .about-team,
     .about-philosophy {
-        padding: 75px 0;
+        padding: 65px 0;
     }
 
-}
-.about-story-highlight {
-    max-width: 700px;
-    font-family: var(--font-heading);
-    font-size: clamp(1.6rem, 3vw, 2rem);
-    color: var(--color-accent);
-    font-weight: 600;
-    line-height: 1.4;
-    margin: 40px 0 30px;
+    .about-story h2,
+    .about-team h2,
+    .about-philosophy h2 {
+        font-size: clamp(2.1rem, 8vw, 3rem);
+    }
+
 }

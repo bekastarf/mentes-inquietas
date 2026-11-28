@@ -468,61 +468,425 @@
 
 .inquietum-hero {
     position: relative;
-    width: 100%;
-    min-height: 0;
-    padding: 0;
-    display: block;
+    min-height: 650px;
+    display: flex;
+    align-items: center;
     overflow: hidden;
     isolation: isolate;
-    background: #F3EBDD;
-    border-bottom: 1px solid var(--color-border);
-}
-
-.inquietum-hero::before,
-.inquietum-hero::after {
-    display: none;
-    content: none;
+    background: var(--color-background);
 }
 
 .inquietum-hero-image {
-    position: relative;
-    width: 100%;
-    line-height: 0;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
 }
 
 .inquietum-hero-image img {
     display: block;
     width: 100%;
-    height: auto;
-    object-fit: contain;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+.inquietum-hero-overlay {
+    position: relative;
+    width: 100%;
+    padding: 110px 0;
+    background: transparent;
 }
 
-/* Botón interactivo sobre el botón de la imagen */
-
-.inquietum-hero-button-link {
-    position: absolute;
-    left: 5.8%;
-    top: 77.5%;
-    width: 20%;
-    height: 7%;
-    z-index: 3;
-    cursor: pointer;
+.inquietum-hero-text {
+    max-width: 680px;
+}
+.inquietum-hero-text .eyebrow {
+    color: var(--color-secondary);
 }
 
-/* Adaptación a móviles */
+.inquietum-hero-text h1,
+.inquietum-hero-text h2 {
+    color: var(--color-text);
+}
+
+.inquietum-hero-text h1 span {
+    color: var(--color-terracotta);
+}
+
+.inquietum-hero-description {
+    color: var(--color-secondary);
+}
+.inquietum-hero-text .button {
+    display: inline-flex;
+    margin-top: 10px;
+}
+
+/* MÓVILES */
 
 @media (max-width: 768px) {
 
-    .inquietum-hero-image img {
-        width: 100%;
-        height: auto;
+    .inquietum-hero {
+        min-height: 620px;
     }
 
-    .inquietum-hero-button-link {
-        left: 5.8%;
-        top: 77.5%;
-        width: 20%;
-        height: 7%;
+    .inquietum-hero-overlay {
+        padding: 85px 0;
+        background: linear-gradient(
+            90deg,
+            rgba(30, 27, 24, 0.76),
+            rgba(30, 27, 24, 0.48)
+        );
+    }
+
+    .inquietum-hero-text h1 {
+        font-size: clamp(3.5rem, 14vw, 5rem);
+    }
+
+    .inquietum-hero-text h2 {
+        font-size: 1.9rem;
+    }
+
+    .inquietum-hero-description {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .inquietum-hero {
+        min-height: 600px;
+    }
+
+    .inquietum-hero-overlay {
+        padding: 75px 0;
+    }
+
+    .inquietum-hero-text .eyebrow {
+        font-size: 0.7rem;
+        letter-spacing: 1.5px;
+    }
+
+    .inquietum-hero-text h1 {
+        font-size: 3.5rem;
+    }
+
+    .inquietum-hero-text h2 {
+        font-size: 1.7rem;
+    }
+
+    .inquietum-hero-description {
+        line-height: 1.75;
+    }
+}
+/* ELIMINAR DEFINITIVAMENTE EL RECUADRO DE LA PORTADA */
+
+.inquietum-hero,
+.inquietum-hero-overlay,
+.inquietum-hero::before,
+.inquietum-hero::after,
+.inquietum-hero-overlay::before,
+.inquietum-hero-overlay::after {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+.inquietum-hero {
+    background-image: url("../assets/inquietum-hero.jpg") !important;
+}
+
+/* =========================================
+   INQUIETUM - ADAPTACIÓN RESPONSIVE
+========================================= */
+
+/* TABLETS */
+
+@media (max-width: 900px) {
+
+    .inquietum-hero {
+        min-height: 600px;
+    }
+
+    .inquietum-hero-overlay {
+        padding: 85px 0;
+    }
+
+    .inquietum-hero-text {
+        max-width: 570px;
+    }
+
+    .inquietum-community,
+    .community-reflections,
+    .inquietum-submit {
+        padding: 85px 0;
+    }
+
+    .inquietum-submit-content {
+        grid-template-columns: 1fr 1.3fr;
+        gap: 35px;
+    }
+
+    .inquietum-submit-form {
+        padding: 35px;
+    }
+}
+
+
+
+/* INQUIETUM · MÓVILES */
+
+@media (max-width: 600px) {
+
+    .inquietum-hero {
+        min-height: 580px;
+        padding: 0;
+        align-items: center;
+    }
+
+    .inquietum-hero-image {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+    }
+
+    .inquietum-hero-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .inquietum-hero-overlay {
+        padding: 65px 0;
+        background: transparent;
+    }
+
+    .inquietum-hero-text {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .inquietum-hero-text .eyebrow {
+        font-size: 0.65rem;
+        letter-spacing: 1.2px;
+        line-height: 1.5;
+    }
+
+    .inquietum-hero-text h1 {
+        font-size: clamp(3rem, 13vw, 4.2rem);
+        line-height: 1.05;
+        letter-spacing: -1.5px;
+        margin: 18px 0;
+    }
+
+    .inquietum-hero-text h2 {
+        font-size: clamp(1.4rem, 6vw, 1.8rem);
+        line-height: 1.3;
+        margin-bottom: 16px;
+    }
+
+    .inquietum-hero-description {
+        font-size: 0.92rem;
+        line-height: 1.65;
+        margin-bottom: 22px;
+    }
+
+    .inquietum-hero-text .button {
+        font-size: 0.88rem;
+        padding: 13px 18px;
+    }
+
+}
+
+    /* COMUNIDAD */
+
+    .inquietum-community {
+        padding: 70px 0;
+    }
+
+    .inquietum-community h2 {
+        font-size: clamp(2.3rem, 9vw, 3.4rem);
+        line-height: 1.12;
+        letter-spacing: -1px;
+        margin-top: 18px;
+    }
+
+    .inquietum-community-intro {
+        margin-top: 25px;
+        font-size: 1rem;
+        line-height: 1.8;
+    }
+
+    .inquietum-community-highlight {
+        margin-top: 35px;
+        padding-left: 18px;
+        font-size: clamp(1.5rem, 6vw, 2rem);
+    }
+
+
+    /* REFLEXIONES DE LA COMUNIDAD */
+
+    .community-reflections {
+        padding: 70px 0;
+    }
+
+    .community-reflections-heading {
+        margin-bottom: 40px;
+    }
+
+    .community-reflections-heading h2 {
+        font-size: clamp(2.3rem, 9vw, 3.4rem);
+        line-height: 1.12;
+        letter-spacing: -1px;
+        margin-top: 18px;
+    }
+
+    .community-reflections-heading > p:last-child {
+        margin-top: 20px;
+        font-size: 1rem;
+        line-height: 1.8;
+    }
+
+    .community-reflections-empty {
+        padding: 45px 24px;
+    }
+
+    .community-reflections-empty::after {
+        right: 20px;
+        top: 18px;
+        font-size: 2rem;
+    }
+
+    .community-reflections-empty h3 {
+        font-size: 1.7rem;
+        line-height: 1.3;
+        padding-right: 15px;
+    }
+
+    .community-reflections-empty > p:last-child {
+        font-size: 0.98rem;
+        line-height: 1.8;
+    }
+
+
+    /* FORMULARIO */
+
+    .inquietum-submit {
+        padding: 70px 0;
+    }
+
+    .inquietum-submit-heading {
+        margin-bottom: 40px;
+    }
+
+    .inquietum-submit-heading h2 {
+        font-size: clamp(2.4rem, 10vw, 3.7rem);
+        line-height: 1.1;
+        letter-spacing: -1px;
+        margin-top: 18px;
+    }
+
+    .inquietum-submit-heading > p:last-child {
+        margin-top: 20px;
+        font-size: 1rem;
+        line-height: 1.8;
+    }
+
+    .inquietum-submit-content {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .inquietum-submit-message h3 {
+        font-size: 1.7rem;
+        line-height: 1.3;
+    }
+
+    .inquietum-submit-message p {
+        font-size: 0.98rem;
+        line-height: 1.8;
+    }
+
+    .inquietum-submit-form {
+        width: 100%;
+        padding: 28px 20px;
+        gap: 24px;
+    }
+
+    .inquietum-submit-form label {
+        font-size: 0.95rem;
+    }
+
+    .inquietum-submit-form input,
+    .inquietum-submit-form textarea {
+        width: 100%;
+        min-width: 0;
+        padding: 14px;
+        font-size: 16px;
+        border-radius: 3px;
+    }
+
+    .inquietum-submit-form input {
+        min-height: 50px;
+    }
+
+    .inquietum-submit-form textarea {
+        min-height: 180px;
+    }
+
+    .inquietum-submit-form button {
+        width: 100%;
+        min-height: 50px;
+        justify-content: center;
+    }
+
+
+    /* ÁGORA, SI SE UTILIZA EN ESTA PÁGINA */
+
+    .agora-section {
+        padding: 70px 0;
+    }
+
+    .agora-heading {
+        margin-bottom: 40px;
+    }
+
+    .agora-heading h2 {
+        font-size: clamp(3rem, 13vw, 4.5rem);
+        letter-spacing: -2px;
+    }
+
+    .agora-heading h3 {
+        font-size: 1.7rem;
+        line-height: 1.3;
+    }
+
+    .agora-heading > p:last-child {
+        font-size: 1rem;
+        line-height: 1.8;
+    }
+
+
+
+
+/* MÓVILES PEQUEÑOS */
+
+@media (max-width: 380px) {
+
+    .inquietum-hero {
+        min-height: 570px;
+    }
+
+    .inquietum-hero-text h1 {
+        font-size: 3.1rem;
+    }
+
+    .inquietum-hero-text h2 {
+        font-size: 1.55rem;
+    }
+
+    .inquietum-submit-form {
+        padding: 24px 16px;
     }
 
 }

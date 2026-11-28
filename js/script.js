@@ -1,10 +1,10 @@
- 
+
 "use strict";
 
 /* =========================================
    MENTES INQUIETAS
    Funcionalidades principales
-   ========================================= */
+========================================= */
 
 
 /**
@@ -22,23 +22,31 @@ function initializeNavigation() {
         const isOpen = navigation.classList.toggle("nav-open");
 
         menuButton.setAttribute("aria-expanded", String(isOpen));
-
         menuButton.setAttribute(
             "aria-label",
             isOpen ? "Cerrar menú" : "Abrir menú"
         );
     });
 
-    // Cierra el menú después de seleccionar una sección.
+    // Cierra el menú al seleccionar un enlace.
     const navigationLinks = navigation.querySelectorAll("a");
 
     navigationLinks.forEach((link) => {
         link.addEventListener("click", () => {
             navigation.classList.remove("nav-open");
-
             menuButton.setAttribute("aria-expanded", "false");
             menuButton.setAttribute("aria-label", "Abrir menú");
         });
+    });
+
+    // Cierra el menú al pulsar Escape.
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && navigation.classList.contains("nav-open")) {
+            navigation.classList.remove("nav-open");
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.setAttribute("aria-label", "Abrir menú");
+            menuButton.focus();
+        }
     });
 }
 
@@ -64,9 +72,12 @@ function initializeVoting() {
     const opinionButtons = document.querySelectorAll(".opinion-button");
     const voteMessage = document.getElementById("vote-message");
 
+    if (!opinionButtons.length || !voteMessage) {
+        return;
+    }
+
     opinionButtons.forEach((button) => {
         button.addEventListener("click", () => {
-
             opinionButtons.forEach((item) => {
                 item.classList.remove("selected");
             });
@@ -119,8 +130,7 @@ function initializeSuggestionForm() {
 
 
 /**
- * Filtra las reflexiones según la categoría seleccionada
- * y desplaza la página hasta la sección de reflexiones.
+ * Filtra las reflexiones según la categoría seleccionada.
  */
 function initializeCategoryFilters() {
     const categoryFilters = document.querySelectorAll(".category-filter");
@@ -129,10 +139,8 @@ function initializeCategoryFilters() {
 
     categoryFilters.forEach((button) => {
         button.addEventListener("click", () => {
-
             const selectedCategory = button.dataset.filter;
 
-            // Actualizamos el botón seleccionado.
             categoryFilters.forEach((filter) => {
                 filter.classList.remove("is-active");
                 filter.setAttribute("aria-pressed", "false");
@@ -141,7 +149,6 @@ function initializeCategoryFilters() {
             button.classList.add("is-active");
             button.setAttribute("aria-pressed", "true");
 
-            // Mostramos las reflexiones de la categoría elegida.
             articles.forEach((article) => {
                 const articleCategory = article.dataset.category;
 
@@ -152,14 +159,12 @@ function initializeCategoryFilters() {
                 article.hidden = !matchesCategory;
             });
 
-            // Subimos suavemente hasta las reflexiones.
             if (reflectionsSection) {
                 reflectionsSection.scrollIntoView({
                     behavior: "smooth",
                     block: "start"
                 });
             }
-
         });
     });
 }

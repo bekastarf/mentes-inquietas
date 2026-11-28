@@ -1496,3 +1496,55 @@
     letter-spacing: 1px;
     text-transform: uppercase;
 }
+
+
+/* INQUIETA · AJUSTES SENCILLOS PARA MÓVIL */
+
+@media (max-width: 600px) {
+
+    .inquieta-hero {
+        min-height: auto;
+        padding: 65px 0;
+    }
+
+    .inquieta-hero h1 {
+        font-size: clamp(3.5rem, 14vw, 5rem);
+        letter-spacing: -2px;
+        margin-bottom: 20px;
+    }
+
+    .inquieta-hero .category-intro {
+        margin-top: 20px;
+    }
+
+    .inquieta-hero .category-intro h2 {
+        font-size: 1.35rem;
+    }
+
+    .inquieta-hero .category-intro p {
+        font-size: .9rem;
+        line-height: 1.65;
+    }
+
+    .featured-thought {
+        padding: 45px 0;
+    }
+
+    .featured-thought blockquote {
+        font-size: 1.2rem;
+    }
+
+    .article-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .poem-card {
+        max-width: 100%;
+    }
+
+    .philosophy-ending {
+        padding: 65px 20px;
+    }
+
+}

@@ -227,3 +227,53 @@
         letter-spacing: -1px;
     }
 }
+/* =========================================
+   AJUSTES FINOS PARA MÓVILES
+========================================= */
+
+@media (max-width: 600px) {
+
+    .reflections-hero {
+        padding: 75px 0 65px;
+    }
+
+    .reflections-hero h1 {
+        font-size: clamp(2.8rem, 12vw, 4.5rem);
+        letter-spacing: -1px;
+        overflow-wrap: break-word;
+    }
+
+    .reflections-hero > .container > p:last-child {
+        font-size: 1rem;
+        line-height: 1.8;
+    }
+
+    .weekly-reflections,
+    .latest-reflections,
+    .reflection-categories {
+        padding: 65px 0;
+    }
+
+    .categories-heading {
+        margin-bottom: 40px;
+    }
+
+    .categories-heading h2 {
+        font-size: clamp(2.2rem, 9vw, 3.5rem);
+        line-height: 1.15;
+    }
+
+    .category-card {
+        min-height: 340px;
+    }
+
+    .category-card-content {
+        left: 20px;
+        right: 20px;
+        bottom: 22px;
+    }
+
+    .category-card-content h3 {
+        font-size: 2rem;
+    }
+}
