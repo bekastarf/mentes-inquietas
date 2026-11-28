@@ -564,14 +564,12 @@ publicationForm.addEventListener("submit", async event => {
         return;
     }
 
-    const authorName = prompt("¿Con qué nombre quieres firmar esta publicación?");
+   const authorName = document.getElementById("publication-author").value.trim();
 
-    if (authorName === null) return;
-
-    if (!authorName.trim() || authorName.trim().length > 100) {
-        alert("Escribe un nombre de firma de hasta 100 caracteres.");
-        return;
-    }
+if (!authorName || authorName.length > 100) {
+    alert("Escribe un nombre de firma de hasta 100 caracteres.");
+    return;
+}
 
     const submitButton = publicationForm.querySelector('button[type="submit"]');
     submitButton.disabled = true;
