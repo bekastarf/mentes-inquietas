@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel editorial | Mentes Inquietas</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .editor-panel {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 25px;
+        }
+        .editor-card {
+            padding: 22px;
+            margin: 18px 0;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+        }
+        .editor-card input,
+        .editor-card textarea,
+        .editor-card select {
+            display: block;
+            width: 100%;
+            margin: 10px 0 18px;
+            padding: 12px;
+            box-sizing: border-box;
+        }
+        .editor-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<main class="editor-panel">
+    <h1>Panel de redacción.</h1>
+    <p>Mentes Inquietas · Espacio privado del equipo</p>
+
+    <section id="login-section" class="editor-card">
+        <h2>Acceso del equipo de redacción</h2>
+        <form id="login-form">
+            <label for="editor-email">Correo electrónico</label>
+            <input id="editor-email" type="email" required>
+
+            <label for="editor-password">Contraseña</label>
+            <input id="editor-password" type="password" required>
+
+            <button class="button button-dark" type="submit">
+                Entrar
+            </button>
+        </form>
+        <p id="login-message" role="status"></p>
+    </section>
+
+   
+<section id="workspace" class="hidden">
+    <div class="editor-card">
+
+        <p>Sesión iniciada: <strong id="editor-identity"></strong></p>
+
+        <button id="logout-button" type="button">Cerrar sesión</button>
+
+        <div class="password-section">
+            <h3>Seguridad de la cuenta</h3>
+            <p>Cambia tu contraseña cuando lo necesites.</p>
+
+            <form id="change-password-form">
+
+                <label for="current-password">Contraseña actual</label>
+                <input
+                    type="password"
+                    id="current-password"
+                    required
+                    autocomplete="current-password"
+                >
+
+                <label for="new-password">Nueva contraseña</label>
+                <input
+                    type="password"
+                    id="new-password"
+                    required
+                    minlength="6"
+                    autocomplete="new-password"
+                >
+
+                <label for="confirm-password">Repite la nueva contraseña</label>
+                <input
+                    type="password"
+                    id="confirm-password"
+                    required
+                    minlength="6"
+                    autocomplete="new-password"
+                >
+
+                <button type="submit">Cambiar contraseña</button>
+
+                <p id="password-message" role="status"></p>
+
+            </form>
+        </div>
+
+    </div>
+
+
+        <div class="editor-card">
+            <h2>Crear una publicación propia</h2>
+           <form id="publication-form">
+    <label for="publication-title">Título</label>
+    <input id="publication-title" maxlength="150" required>
+<label for="publication-category">Apartado</label>
+<select id="publication-category" required>
+    <option value="">Elige un apartado</option>
+    <option value="reflexiones">Reflexiones</option>
+    <option value="inquieta">Inquieta</option>
+</select>
+
+    <label for="publication-topic">Categoría temática (solo para Reflexiones)</label>
+<select id="publication-topic">
+        <option value="">Elige una categoría</option>
+        <option value="filosofia">Filosofía</option>
+        <option value="sociedad">Sociedad</option>
+        <option value="arte-cultura">Arte y cultura</option>
+        <option value="amor-relaciones">Amor y relaciones</option>
+        <option value="religion-espiritualidad">Religión y espiritualidad</option>
+        <option value="ciencia-tecnologia">Ciencia y tecnología</option>
+        <option value="psicologia-emociones">Psicología y emociones</option>
+        <option value="actualidad">Actualidad</option>
+        <option value="misterios-paranormal">Misterios y paranormal</option>
+    </select>
+
+    <label for="publication-text">Texto</label>
+    <textarea id="publication-text" rows="8"
+        maxlength="10000" required></textarea>
+
+    <button class="button button-dark" type="submit">
+        Guardar publicación
+    </button>
+    <p id="publication-message" role="status"></p>
+</form>
+        </div>
+
+        <div class="editor-card">
+            <h2>Colaboraciones recibidas</h2>
+            <div id="submissions-list">
+                <p>Cargando colaboraciones...</p>
+            </div>
+        </div>
+        <div class="editor-card">
+    <h2>Comentarios recibidos</h2>
+    <div id="comments-list">
+        <p>Cargando comentarios...</p>
+    </div>
+</div>
+    </section>
+</main>
+
+<script type="module" src="js/editorial.js"></script>
+</body>
+</html>

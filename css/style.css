@@ -2428,3 +2428,7 @@ top: 25px;
         font-size: 1.15rem;
     }
 }
+/* Ocultar elementos que requieren una sesión iniciada */
+.hidden {
+    display: none !important;
+}

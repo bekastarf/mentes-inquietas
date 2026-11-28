@@ -13,7 +13,6 @@
 
     <title>Inquietum | La comunidad de Mentes Inquietas</title>
 
-    <!-- Tipografías -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -22,18 +21,13 @@
         rel="stylesheet"
     >
 
-    <!-- Estilos compartidos -->
     <link rel="stylesheet" href="css/style.css">
-
-    <!-- Estilos propios de Inquietum -->
     <link rel="stylesheet" href="css/inquietum.css">
-
 </head>
 
 <body>
 
 <header class="site-header">
-
     <div class="container header-content">
 
         <a class="brand" href="index.html">
@@ -69,212 +63,221 @@
         </nav>
 
     </div>
-
 </header>
 
+<main>
 
+    <section class="inquietum-hero">
 
-    <main>
-        <!-- PORTADA DE INQUIETUM -->
+        <div class="inquietum-hero-image">
+            <img
+                src="assets/inquietum-hero.jpg"
+                alt="Escultura clásica que representa el pensamiento"
+            >
+        </div>
 
-<section class="inquietum-hero">
+        <div class="inquietum-hero-overlay">
+            <div class="container">
 
-    <div class="inquietum-hero-image">
-        <img
-            src="assets/inquietum-hero.jpg"
-            alt="Escultura clásica que representa el pensamiento"
+                <div class="inquietum-hero-text">
+
+                    <p class="eyebrow">
+                        EL ESPACIO EDITORIAL DE MENTES INQUIETAS
+                    </p>
+
+                    <h1>Inquietum<span>.</span></h1>
+
+                    <h2>
+                        Un espacio para pensar, debatir y compartir ideas.
+                    </h2>
+
+                    <p class="inquietum-hero-description">
+                        Reflexiones, preguntas y miradas sobre la vida,
+                        la sociedad, la ciencia, la cultura y todo aquello
+                        que despierta nuestra curiosidad.
+                    </p>
+
+                    <a href="#participar" class="button button-dark">
+                        Enviar tu reflexión →
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="inquietum-community section">
+        <div class="container">
+
+            <p class="eyebrow">UN ESPACIO PARA TODAS LAS VOCES</p>
+
+            <h2>Este espacio también es tuyo.</h2>
+
+            <p class="inquietum-community-intro">
+                No importa quién seas, a qué te dediques o sobre qué quieras
+                escribir. Si tienes algo que contar, una idea que compartir
+                o una pregunta que te ronda la cabeza, aquí tienes tu lugar.
+            </p>
+
+            <p class="inquietum-community-highlight">
+                Las palabras no tienen dueño. Las ideas tampoco.
+            </p>
+
+        </div>
+    </section>
+
+    <section class="community-reflections section">
+        <div class="container">
+
+            <div class="community-reflections-heading">
+                <p class="eyebrow">VOCES QUE MERECEN SER ESCUCHADAS</p>
+
+                <h2>Lo que otros tienen que contar.</h2>
+
+                <p>
+                    Pensamientos, experiencias, preguntas e ideas compartidas
+                    por personas que, como tú, tienen algo que expresar.
+                </p>
+            </div>
+
+            <div class="community-reflections-empty">
+                <p class="eyebrow">ESTE ESPACIO ESTÁ EMPEZANDO</p>
+
+                <h3>Pronto habrá nuevas voces aquí.</h3>
+
+                <p>
+                    Cada reflexión será una nueva forma de mirar el mundo.
+                    Quizá la próxima sea la tuya.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="inquietum-submit section" id="participar">
+        <div class="container">
+
+            <div class="inquietum-submit-heading">
+                <p class="eyebrow">TU VOZ TAMBIÉN TIENE UN LUGAR</p>
+
+                <h2>¿Tienes algo que contar?</h2>
+
+                <p>
+                    No necesitas ser escritor ni tener todas las respuestas.
+                    Solo tener algo que quieras compartir. Una idea, una
+                    experiencia, una reflexión o una pregunta.
+                </p>
+            </div>
+
+            <div class="inquietum-submit-content">
+
+                <div class="inquietum-submit-message">
+                    <h3>Nos interesa lo que tienes que decir.</h3>
+
+                    <p>
+                        Queremos conocer tu forma de ver el mundo.
+                        Este espacio está abierto a todas las personas
+                        y a todas las ideas, siempre desde el respeto.
+                    </p>
+                </div>
+
+               
+<form class="inquietum-submit-form" id="inquietum-submission-form">
+
+    <div class="form-group">
+        <label for="author-type">¿Cómo quieres firmar?</label>
+        <select id="author-type" name="authorType" required>
+            <option value="name">Nombre y apellidos</option>
+            <option value="pseudonym">Seudónimo</option>
+            <option value="anonymous">Anónimo</option>
+        </select>
+    </div>
+
+    <div class="form-group" id="author-name-group">
+        <label for="author-name" id="author-name-label">Nombre y apellidos</label>
+        <input
+            type="text"
+            id="author-name"
+            name="authorName"
+            placeholder="Escribe tu nombre y apellidos"
+            maxlength="100"
+            required
         >
     </div>
 
-    <div class="inquietum-hero-overlay">
-        <div class="container">
+    <div class="form-group">
+        <label for="reflection-title">Título de tu reflexión</label>
+        <input
+            type="text"
+            id="reflection-title"
+            name="title"
+            placeholder="Ponle un título a tus palabras"
+            maxlength="150"
+            required
+        >
+    </div>
 
-            <div class="inquietum-hero-text">
+    <div class="form-group">
+        <label for="reflection-text">¿Qué quieres compartir?</label>
+        <textarea
+            id="reflection-text"
+            name="text"
+            placeholder="Este es tu espacio. Escribe lo que quieras contar..."
+            maxlength="10000"
+            required
+        ></textarea>
+    </div>
 
-                <p class="eyebrow">
-                    EL ESPACIO EDITORIAL DE MENTES INQUIETAS
-                </p>
+    <div class="form-group">
+        <label>
+            <input
+                type="checkbox"
+                id="privacy-consent"
+                name="privacyConsent"
+                required
+            >
+            Acepto que mi reflexión sea guardada y revisada por el equipo de redacción. Si se publica, se mostrará la firma que he elegido.
+        </label>
+    </div>
 
-                <h1>Inquietum<span>.</span></h1>
+    <button type="button" class="button button-dark" id="send-reflection">
+        Enviar mi reflexión
+    </button>
 
-                <h2>
-                    Un espacio para pensar, debatir y compartir ideas.
-                </h2>
+    <p id="submission-message" role="status" aria-live="polite"></p>
 
-                <p class="inquietum-hero-description">
-                    Reflexiones, preguntas y miradas sobre la vida,
-                    la sociedad, la ciencia, la cultura y todo aquello
-                    que despierta nuestra curiosidad.
-                </p>
+</form>
 
-                <a href="#participar" class="button button-dark">
-                    Enviar tu reflexión →
-                </a>
 
             </div>
-
         </div>
-    </div>
-
-</section>
-
-
-
-
-
-   
-<section class="inquietum-community section">
-    <div class="container">
-
-        <p class="eyebrow">UN ESPACIO PARA TODAS LAS VOCES</p>
-
-        <h2>
-            Este espacio también es tuyo.
-        </h2>
-
-        <p class="inquietum-community-intro">
-            No importa quién seas, a qué te dediques o sobre qué quieras
-            escribir. Si tienes algo que contar, una idea que compartir
-            o una pregunta que te ronda la cabeza, aquí tienes tu lugar.
-        </p>
-
-        <p class="inquietum-community-highlight">
-            Las palabras no tienen dueño. Las ideas tampoco.
-        </p>
-
-    </div>
-</section>
-
-
-<section class="community-reflections section">
-    <div class="container">
-
-        <div class="community-reflections-heading">
-            <p class="eyebrow">VOCES QUE MERECEN SER ESCUCHADAS</p>
-
-            <h2>
-                Lo que otros tienen que contar.
-            </h2>
-
-            <p>
-                Pensamientos, experiencias, preguntas e ideas compartidas
-                por personas que, como tú, tienen algo que expresar.
-            </p>
-        </div>
-
-        <div class="community-reflections-empty">
-            <p class="eyebrow">ESTE ESPACIO ESTÁ EMPEZANDO</p>
-
-            <h3>
-                Pronto habrá nuevas voces aquí.
-            </h3>
-
-            <p>
-                Cada reflexión será una nueva forma de mirar el mundo.
-                Quizá la próxima sea la tuya.
-            </p>
-
-        </div>
-
-    </div>
-</section>
-
-        
-<section class="inquietum-submit section" id="participar">
-    <div class="container">
-
-        <div class="inquietum-submit-heading">
-            <p class="eyebrow">TU VOZ TAMBIÉN TIENE UN LUGAR</p>
-
-            <h2>
-                ¿Tienes algo que contar?
-            </h2>
-
-            <p>
-                No necesitas ser escritor ni tener todas las respuestas.
-                Solo tener algo que quieras compartir. Una idea, una
-                experiencia, una reflexión o una pregunta.
-            </p>
-        </div>
-
-        <div class="inquietum-submit-content">
-
-            <div class="inquietum-submit-message">
-                <h3>
-                    Nos interesa lo que tienes que decir.
-                </h3>
-
-                <p>
-                    Queremos conocer tu forma de ver el mundo.
-                    Este espacio está abierto a todas las personas
-                    y a todas las ideas, siempre desde el respeto.
-                </p>
-            </div>
-
-            <form class="inquietum-submit-form">
-
-                <div class="form-group">
-                    <label for="author-name">¿Cómo te llamas?</label>
-                    <input
-                        type="text"
-                        id="author-name"
-                        name="author-name"
-                        placeholder="Tu nombre o seudónimo"
-                        required
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="reflection-title">Título de tu reflexión</label>
-                    <input
-                        type="text"
-                        id="reflection-title"
-                        name="reflection-title"
-                        placeholder="Ponle un título a tus palabras"
-                        required
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="reflection-text">¿Qué quieres compartir?</label>
-                    <textarea
-                        id="reflection-text"
-                        name="reflection-text"
-                        placeholder="Este es tu espacio. Escribe lo que quieras contar..."
-                        required
-                    ></textarea>
-                </div>
-
-                <button type="submit" class="button button-dark">
-                    Enviar mi reflexión
-                </button>
-
-            </form>
-
-        </div>
-
-    </div>
-</section>
+    </section>
 
 </main>
 
-    <footer class="site-footer">
+<footer class="site-footer">
+    <div class="container footer-content">
 
-        <div class="container footer-content">
+        <a class="footer-brand" href="index.html">
+            mentes inquietas.
+        </a>
 
-            <a class="footer-brand" href="index.html">
-                mentes inquietas.
-            </a>
+        <p>Las ideas crecen cuando se comparten.</p>
 
-            <p>Las ideas crecen cuando se comparten.</p>
+        <p class="copyright">
+            © 2026 Mentes Inquietas. Todos los derechos reservados.
+        </p>
 
-            <p class="copyright">
-                © 2026 Mentes Inquietas. Todos los derechos reservados.
-            </p>
+    </div>
+</footer>
 
-        </div>
-
-    </footer>
 <script src="js/script.js" defer></script>
+<script type="module" src="js/firebase-submit.js"></script>
+<script type="module" src="js/publicaciones.js"></script>
+<script src="js/script.js" defer></script>
+<script type="module" src="js/firebase-submit.js"></script>
+<script type="module" src="js/publicaciones.js"></script>
+
 </body>
+</html>
 </html>

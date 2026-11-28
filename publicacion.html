@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publicación | Mentes Inquietas</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .publication-page {
+            max-width: 850px;
+            margin: 60px auto;
+            padding: 30px 24px;
+        }
+
+        .publication-back {
+            display: inline-block;
+            margin-bottom: 30px;
+            text-decoration: none;
+        }
+
+        .publication-title {
+            margin-bottom: 18px;
+        }
+
+        .publication-meta {
+            margin-bottom: 35px;
+            opacity: 0.75;
+        }
+
+        .publication-full-text {
+            white-space: pre-wrap;
+            line-height: 1.9;
+            font-size: 1.08rem;
+        }
+
+        .publication-message {
+            text-align: center;
+            padding: 50px 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="publication-page">
+        <a class="publication-back" href="inquietum.html">
+            ← Volver
+        </a>
+
+        <article id="publication-content" hidden>
+            <h1 id="publication-title" class="publication-title"></h1>
+            <p id="publication-meta" class="publication-meta"></p>
+            <div id="publication-text" class="publication-full-text"></div>
+            <section id="comments-section">
+    <h2>Comentarios</h2>
+
+    <div id="comments-container">
+        <p>Cargando comentarios...</p>
+    </div>
+
+    <h3>Deja tu comentario</h3>
+
+    <form id="comment-form">
+        <label for="comment-author">Nombre o seudónimo (opcional)</label>
+        <input
+            type="text"
+            id="comment-author"
+            maxlength="100"
+            placeholder="Puedes dejarlo en blanco"
+        >
+
+        <label for="comment-text">Tu comentario</label>
+        <textarea
+            id="comment-text"
+            rows="5"
+            maxlength="3000"
+            required
+            placeholder="Escribe lo que te ha hecho pensar esta publicación..."
+        ></textarea>
+
+        <button type="submit" class="button button-dark">
+            Enviar comentario
+        </button>
+
+        <p id="comment-message" role="status"></p>
+    </form>
+</section>
+        </article>
+
+        <p id="publication-message" class="publication-message">
+            Cargando publicación...
+        </p>
+    </main>
+
+    <script type="module">
+        import { db } from "./js/firebase-config.js";
+        import {
+            doc,
+            getDoc
+        } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("id");
+
+        const content = document.getElementById("publication-content");
+        const message = document.getElementById("publication-message");
+
+        async function cargarPublicacion() {
+            if (!id) {
+                message.textContent = "No se ha indicado ninguna publicación.";
+                return;
+            }
+
+            try {
+                const referencia = doc(db, "publications", id);
+                const resultado = await getDoc(referencia);
+
+                if (!resultado.exists() || resultado.data().status !== "published") {
+                    message.textContent = "Esta publicación no está disponible.";
+                    return;
+                }
+
+                const publicacion = resultado.data();
+
+                document.getElementById("publication-title").textContent =
+                    publicacion.title || "";
+
+                document.getElementById("publication-meta").textContent =
+                    "Por " + (publicacion.authorName || "Anónimo");
+
+                document.getElementById("publication-text").textContent =
+                    publicacion.text || "";
+
+                document.title =
+                    (publicacion.title || "Publicación") + " | Mentes Inquietas";
+
+                const back = document.querySelector(".publication-back");
+                const destinos = {
+                    inquietum: "inquietum.html",
+                    reflexiones: "reflexiones.html",
+                    inquieta: "poesia.html"
+                };
+
+                back.href = destinos[publicacion.section] || "inquietum.html";
+
+                content.hidden = false;
+                message.hidden = true;
+
+            } catch (error) {
+                console.error("Error al cargar la publicación:", error);
+                message.textContent = "No se ha podido cargar la publicación.";
+            }
+        }
+
+        cargarPublicacion();
+    </script>
+    <script type="module" src="js/comentarios.js"></script>
+</body>
+</html>
